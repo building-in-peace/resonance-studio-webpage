@@ -234,16 +234,16 @@ export function AudioGallery({ tracks }: { tracks: Track[] }) {
               preload="none"
               controlsList="nodownload noplaybackrate"
               onLoadedMetadata={(e) => {
-                const d = e.currentTarget.duration;
+                const d = e.currentTarget?.duration ?? 0;
                 if (Number.isFinite(d) && d > 0) {
                   setDurations((prev) => ({ ...prev, [track.id]: d }));
                 }
               }}
               onTimeUpdate={(e) => {
-                setCurrentTimes((prev) => ({
-                  ...prev,
-                  [track.id]: e.currentTarget.currentTime,
-                }));
+                const el = e.currentTarget;
+                if (!el) return;
+                const t = el.currentTime;
+                setCurrentTimes((prev) => ({ ...prev, [track.id]: t }));
               }}
               onEnded={() => {
                 setIsPlaying(false);
